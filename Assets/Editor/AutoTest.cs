@@ -18,6 +18,7 @@ namespace Glubina.EditorTools
             sb.AppendLine(Balance());
             sb.AppendLine(EdgeCases());
             sb.AppendLine(DataOnly());
+            sb.AppendLine(Endings());
             sb.AppendLine(Assistant());
             return sb.ToString();
         }
@@ -196,6 +197,24 @@ namespace Glubina.EditorTools
             cfg.devices.Add(new DeviceConfig { id = "spareCell", kind = "supplyCrate" });
             cfg.Validate();
             sb.AppendLine("дубликат id -> ошибок: " + cfg.errors.Count + " (" + string.Join("; ", cfg.errors) + ")");
+            return sb.ToString();
+        }
+
+        public static string Endings()
+        {
+            var sb = new StringBuilder();
+            sb.AppendLine("=== ФИНАЛЫ ИЗ ДАННЫХ ===");
+            var cfg = Load();
+            sb.AppendLine("концовок в конфиге: " + cfg.endings.Count);
+            foreach (var e in cfg.endings)
+                sb.AppendLine("  " + e.id + " | " + e.title + " | знаков текста: " + (e.text == null ? 0 : e.text.Length));
+
+            foreach (var id in new[] { "escape", "oxygen", "depressurized" })
+            {
+                bool found = cfg.endings.Exists(e => e.id == id);
+                sb.AppendLine("концовка '" + id + "': " + (found ? "есть" : "НЕТ"));
+            }
+            sb.AppendLine("концовок не меньше трёх: " + (cfg.endings.Count >= 3));
             return sb.ToString();
         }
     }

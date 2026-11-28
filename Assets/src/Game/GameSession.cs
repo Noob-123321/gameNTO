@@ -28,6 +28,7 @@ namespace Glubina
         private int suppliesLeft;
         private bool exitOpened;
         private bool safeOpened;
+        private float losingPressure;
 
         public System.Collections.Generic.IReadOnlyList<string> CollectedOrder => collectedOrder;
         public bool SafeOpened => safeOpened;
@@ -80,7 +81,8 @@ namespace Glubina
             LightingRig.Apply();
             DeviceFactory.BuildAll(this);
             AttachDocuments();
-            new GameObject("LoopAssistant").AddComponent<LoopAssistant>().Setup(this);
+            // Дрон-помощник убран с экрана: работает только текстовый драйвер советов.
+            gameObject.AddComponent<LoopAssistant>().Setup(this);
 
             // Старый подсказчик и старый контроллер комнаты уступают место новой логике.
             var hints = FindAnyObjectByType<QuestHints>();
@@ -142,9 +144,24 @@ namespace Glubina
             if (gauge != null) gauge.SetOxygen(State.oxygen);
             Hud.Tick(State, this);
 
+            // Третий исход: отсек остаётся без давления. Не мгновенная смерть,
+            // а 5 секунд на исправление — иначе верный шаг наказывал бы игрока.
+            if (State.pressure <= 0f && State.oxygen > 0f)
+            {
+                losingPressure += Time.deltaTime;
+                if (losingPressure >= 5f)
+                {
+                    End("depressurized");
+                    return;
+                }
+            }
+            else
+            {
+                losingPressure = 0f;
+            }
+
             if (State.oxygen <= 0f)
-                End("oxygen", "Кислород закончился",
-                    "Вы потеряли сознание в темноте отсека. Порядок такой: вентиль даёт воздух, компрессор — давление, потом реактор.");
+                End("oxygen");
         }
 
         private void Handle(ShipEvent e)
@@ -298,14 +315,30 @@ namespace Glubina
                 return;
             }
             exitOpened = true;
-            End("escape", "Вы выбрались",
-                "Документы у вас, отсек позади. Кислорода хватило в последний момент — но вы успели.");
+            End("escape");
         }
 
-        public void End(string id, string title, string text)
+        /// <summary>
+        /// Концовка берётся из данных (endings[] в game.json). Если id не найден,
+        /// используется запасной текст, чтобы игра не оставалась без экрана финала.
+        /// </summary>
+        public void End(string id)
         {
             if (!IsRunning) return;
             IsRunning = false;
+
+            string title = "Финал";
+            string text = "Игра завершена.";
+            if (Config != null && Config.endings != null)
+            {
+                foreach (var e in Config.endings)
+                {
+                    if (e == null || e.id != id) continue;
+                    title = e.title;
+                    text = e.text;
+                    break;
+                }
+            }
             Hud.ShowEnding(title, text, this);
         }
 
