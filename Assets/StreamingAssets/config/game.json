@@ -1,11 +1,11 @@
 {
-  "version": "1.3",
+  "version": "1.4",
   "ship": {
     "oxygen": {
       "start": 100.0,
       "max": 100.0,
       "drainPerSecond": 0.13,
-      "breachDrain": 1.4,
+      "breachDrain": 1.6,
       "lowWarning": 30.0,
       "critical": 15.0
     },
@@ -21,7 +21,7 @@
       "oxygenCostPerSecond": 0.12
     },
     "valve": {
-      "oxygenPerSecond": 1.4,
+      "oxygenPerSecond": 1.0,
       "pressurePerSecond": -0.15
     },
     "compressor": {
