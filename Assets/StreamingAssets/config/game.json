@@ -1,16 +1,16 @@
 {
-  "version": "1.4",
+  "version": "1.5",
   "ship": {
     "oxygen": {
       "start": 100.0,
       "max": 100.0,
-      "drainPerSecond": 0.13,
-      "breachDrain": 1.6,
+      "drainPerSecond": 0.3,
+      "breachDrain": 0.85,
       "lowWarning": 30.0,
       "critical": 15.0
     },
     "pressure": {
-      "start": 85.0,
+      "start": 70.0,
       "max": 100.0,
       "decayPerSecond": 0.04,
       "breachDecay": 1.8
@@ -26,11 +26,11 @@
     },
     "compressor": {
       "pressurePerSecond": 1.6,
-      "oxygenPerSecond": -0.45
+      "oxygenPerSecond": -0.95
     }
   },
   "session": {
-    "breachAtSeconds": 600.0,
+    "breachAtSeconds": 120.0,
     "tutorial": true
   },
   "safe": {
