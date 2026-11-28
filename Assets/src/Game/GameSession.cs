@@ -29,6 +29,7 @@ namespace Glubina
         private bool exitOpened;
         private bool safeOpened;
         private float losingPressure;
+        private bool pressureWarned;
 
         public System.Collections.Generic.IReadOnlyList<string> CollectedOrder => collectedOrder;
         public bool SafeOpened => safeOpened;
@@ -148,6 +149,11 @@ namespace Glubina
             // а 5 секунд на исправление — иначе верный шаг наказывал бы игрока.
             if (State.pressure <= 0f && State.oxygen > 0f)
             {
+                if (!pressureWarned)
+                {
+                    pressureWarned = true;
+                    Hud.LogError("Давление на нуле. Пять секунд, чтобы включить компрессор.");
+                }
                 losingPressure += Time.deltaTime;
                 if (losingPressure >= 5f)
                 {
@@ -157,6 +163,7 @@ namespace Glubina
             }
             else
             {
+                if (losingPressure > 0f) pressureWarned = false;
                 losingPressure = 0f;
             }
 
