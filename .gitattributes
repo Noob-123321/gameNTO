@@ -1,0 +1,17 @@
+# Unity YAML merge helper for diffs; assets are stored as plain binaries (no LFS required).
+*.unity   merge=unityyamlmerge eol=lf
+*.prefab  merge=unityyamlmerge eol=lf
+*.asset   merge=unityyamlmerge eol=lf
+*.mat     merge=unityyamlmerge eol=lf
+*.meta    merge=unityyamlmerge eol=lf
+
+*.cs      text diff=csharp
+*.shader  text
+*.json    text eol=lf
+
+*.fbx     binary
+*.glb     binary
+*.png     binary
+*.jpg     binary
+*.wav     binary
+*.ogg     binary
