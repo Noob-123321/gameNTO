@@ -8,8 +8,8 @@ using UnityEngine.UI;
 namespace Glubina.EditorTools
 {
     /// <summary>
-    /// Р Р°Р·РѕРІР°СЏ Р°РІС‚РѕСЂСЃРєР°СЏ СЃР±РѕСЂРєР° HUD РІ СЃС†РµРЅРµ asd. РЎРєСЂРёРїС‚ СЂРµРґР°РєС‚РѕСЂРЅС‹Р№: РІ Р±РёР»Рґ РЅРµ РїРѕРїР°РґР°РµС‚,
-    /// РІ СЂР°РЅС‚Р°Р№РјРµ РЅРёС‡РµРіРѕ РЅРµ СЃРѕР·РґР°С‘С‚. Р—Р°РїСѓСЃРє: Tools/Glubina/Rebuild HUD In Scene.
+    /// Разовая авторская сборка HUD в сцене asd. Скрипт редакторный: в билд не попадает,
+    /// в рантайме ничего не создаёт. Запуск: Tools/Glubina/Rebuild HUD In Scene.
     /// </summary>
     public static class HudSceneBuilder
     {
@@ -26,14 +26,14 @@ namespace Glubina.EditorTools
         {
             var scene = EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Single);
 
-            // РЎС‚Р°СЂСѓСЋ РєРѕСЂР·РёРЅСѓ СѓР±РёСЂР°РµРј С†РµР»РёРєРѕРј, С‡С‚РѕР±С‹ РЅРµ РїР»РѕРґРёС‚СЊ РґСѓР±Р»Рё.
+            // Старую корзину убираем целиком, чтобы не плодить дубли.
             var old = GameObject.Find(RootName);
             if (old != null) Object.DestroyImmediate(old);
 
             var font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
             if (font == null) font = Resources.GetBuiltinResource<Font>("Arial.ttf");
 
-            // ---- РљРѕСЂРµРЅСЊ ----
+            // ---- Корень ----
             var root = new GameObject(RootName, typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
             var canvas = root.GetComponent<Canvas>();
             canvas.renderMode = RenderMode.ScreenSpaceOverlay;
@@ -43,7 +43,7 @@ namespace Glubina.EditorTools
             scaler.referenceResolution = new Vector2(1920f, 1080f);
             scaler.matchWidthOrHeight = 0.5f;
 
-            // ---- РЎС‚СЂРѕРєР° Р·Р°РґР°С‡Рё: РїСЂР°РІС‹Р№ РІРµСЂС… ----
+            // ---- Строка задачи: правый верх ----
             var objective = NewRect(root.transform, "Objective", new Vector2(1f, 1f), new Vector2(1f, 1f),
                 new Vector2(-24f, -24f), new Vector2(520f, 64f), new Vector2(1f, 1f));
             objective.gameObject.AddComponent<CanvasGroup>();
@@ -53,7 +53,7 @@ namespace Glubina.EditorTools
             NewText(objective, "ObjectiveLabel", "", 20, TextAnchor.UpperLeft,
                 new Vector2(0f, -14f), new Vector2(520f, 48f), Dim, font);
 
-            // ---- РЎС‚СЂРѕРєР° РЅР°РІРµРґРµРЅРёСЏ: РЅРёР· РїРѕ С†РµРЅС‚СЂСѓ ----
+            // ---- Строка наведения: низ по центру ----
             var hover = NewText(root.transform, "HoverLabel", "", 18, TextAnchor.LowerCenter,
                 new Vector2(0f, 26f), new Vector2(980f, 54f), Dim, font);
             var hrt = hover.rectTransform;
@@ -64,7 +64,7 @@ namespace Glubina.EditorTools
             hover.verticalOverflow = VerticalWrapMode.Overflow;
             hover.gameObject.SetActive(false);
 
-            // ---- Р›РѕРі: Р»РµРІС‹Р№ РЅРёР·, СЃРµРјСЊ РіРѕС‚РѕРІС‹С… СЃС‚СЂРѕРє ----
+            // ---- Лог: левый низ, семь готовых строк ----
             var log = NewRect(root.transform, "Log", new Vector2(0f, 0f), new Vector2(0f, 0f),
                 new Vector2(24f, 24f), new Vector2(520f, 220f), new Vector2(0f, 0f));
             for (int i = 0; i < 7; i++)
@@ -74,40 +74,40 @@ namespace Glubina.EditorTools
                 line.gameObject.SetActive(false);
             }
 
-            // ---- РџР°РЅРµР»СЊ РїРѕРјРѕС‰РЅРёРєР°: РїСЂР°РІС‹Р№ РЅРёР· ----
+            // ---- Панель помощника: правый низ ----
             var assistant = NewRect(root.transform, "Assistant", new Vector2(1f, 0f), new Vector2(1f, 0f),
                 new Vector2(-24f, 26f), new Vector2(520f, 132f), new Vector2(1f, 0f));
             var asLine = NewImage(assistant, "Divider", new Vector2(0f, 1f), new Vector2(0f, 1f),
                 new Vector2(0f, 0f), new Vector2(520f, 1f), new Vector2(0f, 1f), WithAlpha(Accent, 0.55f));
             asLine.raycastTarget = false;
-            NewText(assistant, "Title", "Р‘РћР Рў-Р‘РћРў В· РљРћРќРўР РћР›Р¬ Р¦РРљР›Рђ", 15, TextAnchor.UpperLeft,
+            NewText(assistant, "Title", "БОРТ-БОТ · КОНТРОЛЬ ЦИКЛА", 15, TextAnchor.UpperLeft,
                 new Vector2(0f, -12f), new Vector2(520f, 20f), Accent, font);
-            NewText(assistant, "Text", "РџСЂРѕРІРµСЂСЏСЋ СЃРёСЃС‚РµРјС‹ РѕС‚СЃРµРєР°...", 18, TextAnchor.UpperLeft,
+            NewText(assistant, "Text", "Проверяю системы отсека...", 18, TextAnchor.UpperLeft,
                 new Vector2(0f, -38f), new Vector2(520f, 58f), Dim, font);
-            NewFlatButton(assistant, "HintButton", "РџРѕРґСЃРєР°Р·Р°С‚СЊ", new Vector2(0f, -104f), new Vector2(160f, 28f), font);
+            NewFlatButton(assistant, "HintButton", "Подсказать", new Vector2(0f, -104f), new Vector2(160f, 28f), font);
 
-            // ---- РћР±СѓС‡РµРЅРёРµ: С†РµРЅС‚СЂ, РІС‹РєР»СЋС‡РµРЅРѕ РґРѕ СЃС‚Р°СЂС‚Р° ----
+            // ---- Обучение: центр, выключено до старта ----
             var tutorial = NewImageRect(root.transform, "Tutorial", new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f),
                 Vector2.zero, new Vector2(860f, 320f), new Vector2(0.5f, 0.5f), new Color(0.04f, 0.05f, 0.06f, 0.95f));
             tutorial.raycastTarget = true;
-            NewText(tutorial.rectTransform, "Title", "РљРђРљ РР“Р РђРўР¬", 26, TextAnchor.UpperLeft,
+            NewText(tutorial.rectTransform, "Title", "КАК ИГРАТЬ", 26, TextAnchor.UpperLeft,
                 new Vector2(28f, -20f), new Vector2(500f, 32f), Accent, font);
             var body = NewText(tutorial.rectTransform, "Body",
-                "РњС‹С€СЊ. РљСЂР°Р№ СЌРєСЂР°РЅР° вЂ” РѕСЃРјРѕС‚СЂРµС‚СЊСЃСЏ, РєР»РёРє РїРѕ РїСЂРµРґРјРµС‚Сѓ вЂ” РґРµР№СЃС‚РІРёРµ.\n\n" +
-                "РљРёСЃР»РѕСЂРѕРґ СѓС…РѕРґРёС‚ РІСЃРµРіРґР°. Р’РµРЅС‚РёР»СЊ РґР°С‘С‚ РІРѕР·РґСѓС…, РЅРѕ СЃР°Р¶Р°РµС‚ РґР°РІР»РµРЅРёРµ.\n" +
-                "Р РµР°РєС‚РѕСЂ РЅРµ Р·Р°РїСѓСЃС‚РёС‚СЃСЏ, РїРѕРєР° РґР°РІР»РµРЅРёРµ РјР°Р»Рѕ.\n" +
-                "Р”РѕРєСѓРјРµРЅС‚С‹ вЂ” С†РёС„СЂС‹ РєРѕРґР°. РЎРµР№С„, С€Р»СЋР·, РІС‹С…РѕРґ.\n" +
-                "РќР° С‰РёС‚РєРµ Р»Р°РјРїС‹: РіРѕСЂСЏС‚ РІСЃРµ вЂ” Р·Р°РїР°СЃ РїРѕР»РЅС‹Р№, РіР°СЃРЅСѓС‚ РїРѕ РѕРґРЅРѕР№ вЂ” РєРѕРЅС‡Р°РµС‚СЃСЏ.",
+                "Мышь. Край экрана — осмотреться, клик по предмету — действие.\n\n" +
+                "Кислород уходит всегда. Вентиль даёт воздух, но сажает давление.\n" +
+                "Реактор не запустится, пока давление мало.\n" +
+                "Документы — цифры кода. Сейф, шлюз, выход.\n" +
+                "На щитке лампы: горят все — запас полный, гаснут по одной — кончается.",
                 20, TextAnchor.UpperLeft, new Vector2(28f, -58f), new Vector2(804f, 210f), Dim, font);
             body.lineSpacing = 1.12f;
-            var footer = NewText(tutorial.rectTransform, "Footer", "Р©РµР»С‡РѕРє вЂ” РЅР°С‡Р°С‚СЊ. РџРѕРґСЃРєР°Р·РєСѓ РґР°СЃС‚ РїРѕРјРѕС‰РЅРёРє РІ РѕС‚СЃРµРєРµ.",
+            var footer = NewText(tutorial.rectTransform, "Footer", "Щелчок — начать. Подсказку даст помощник в отсеке.",
                 17, TextAnchor.MiddleCenter, new Vector2(0f, 14f), new Vector2(804f, 24f), Faint, font);
             footer.rectTransform.anchorMin = footer.rectTransform.anchorMax = new Vector2(0.5f, 0f);
             footer.rectTransform.pivot = new Vector2(0.5f, 0f);
             footer.rectTransform.anchoredPosition = new Vector2(0f, 14f);
             tutorial.gameObject.SetActive(false);
 
-            // ---- Р—Р°С‚РµРјРЅРµРЅРёРµ Рё Р·Р°РјРѕРє ----
+            // ---- Затемнение и замок ----
             var shade = NewImageRect(root.transform, "KeypadShade", Vector2.zero, Vector2.one,
                 Vector2.zero, Vector2.zero, new Vector2(0.5f, 0.5f), new Color(0.02f, 0.03f, 0.04f, 0.62f));
             shade.rectTransform.anchorMin = Vector2.zero;
@@ -122,7 +122,7 @@ namespace Glubina.EditorTools
             var kdLine = NewImage(keypad, "Divider", new Vector2(0.5f, 1f), new Vector2(0.5f, 1f),
                 Vector2.zero, new Vector2(300f, 1f), new Vector2(0.5f, 1f), WithAlpha(Accent, 0.5f));
             kdLine.raycastTarget = false;
-            NewText(keypad, "Title", "РљРѕРґРѕРІС‹Р№ Р·Р°РјРѕРє", 19, TextAnchor.UpperCenter,
+            NewText(keypad, "Title", "Кодовый замок", 19, TextAnchor.UpperCenter,
                 new Vector2(0f, -18f), new Vector2(390f, 26f), Dim, font);
             var disp = NewText(keypad, "Display", "", 56, TextAnchor.UpperCenter,
                 new Vector2(0f, -54f), new Vector2(390f, 76f), Accent, font);
@@ -130,7 +130,7 @@ namespace Glubina.EditorTools
             disp.rectTransform.pivot = new Vector2(0.5f, 1f);
             disp.rectTransform.anchoredPosition = new Vector2(0f, -54f);
 
-            // РЎР»РѕС‚С‹ РїРѕРґ С†РёС„СЂС‹ РєРѕРґР°: С‚СЂРё С‚РѕРЅРєРёРµ Р»РёРЅРёРё.
+            // Слоты под цифры кода: три тонкие линии.
             float slotWidth = 54f, gap = 22f;
             float totalWidth = 3 * slotWidth + 2 * gap;
             for (int i = 0; i < 3; i++)
@@ -141,7 +141,7 @@ namespace Glubina.EditorTools
                 slot.raycastTarget = false;
             }
 
-            NewText(keypad, "Hint", "Р¦РёС„СЂС‹ вЂ” РІ РЅР°Р№РґРµРЅРЅС‹С… РґРѕРєСѓРјРµРЅС‚Р°С…", 15, TextAnchor.UpperCenter,
+            NewText(keypad, "Hint", "Цифры — в найденных документах", 15, TextAnchor.UpperCenter,
                 new Vector2(0f, -152f), new Vector2(390f, 22f), Faint, font);
 
             string[] keys = { "1", "2", "3", "4", "5", "6", "7", "8", "9", "C", "0", "OK" };
@@ -151,11 +151,11 @@ namespace Glubina.EditorTools
                 NewKeyButton(keypad, "Key_" + keys[i], keys[i],
                     new Vector2(-130f + col * 130f, -196f - row * 88f), font);
             }
-            NewFlatButton(keypad, "CloseButton", "Р—Р°РєСЂС‹С‚СЊ", new Vector2(130f, -572f), new Vector2(180f, 30f), font,
+            NewFlatButton(keypad, "CloseButton", "Закрыть", new Vector2(130f, -572f), new Vector2(180f, 30f), font,
                 TextAnchor.MiddleLeft);
             keypad.gameObject.SetActive(false);
 
-            // ---- Р¤РёРЅР°Р» ----
+            // ---- Финал ----
             var ending = NewImageRect(root.transform, "Ending", Vector2.zero, Vector2.one,
                 Vector2.zero, Vector2.zero, new Vector2(0.5f, 0.5f), new Color(0.02f, 0.03f, 0.04f, 0.92f));
             ending.rectTransform.anchorMin = Vector2.zero;
@@ -169,7 +169,7 @@ namespace Glubina.EditorTools
             var eLine = NewImage(box, "Divider", new Vector2(0.5f, 1f), new Vector2(0.5f, 1f),
                 Vector2.zero, new Vector2(320f, 1f), new Vector2(0.5f, 1f), WithAlpha(Accent, 0.55f));
             eLine.raycastTarget = false;
-            var title = NewText(box, "Title", "Р’С‹ РІС‹Р±СЂР°Р»РёСЃСЊ", 40, TextAnchor.UpperCenter,
+            var title = NewText(box, "Title", "Вы выбрались", 40, TextAnchor.UpperCenter,
                 new Vector2(0f, -36f), new Vector2(740f, 54f), Accent, font);
             title.rectTransform.anchorMin = new Vector2(0f, 1f);
             title.rectTransform.anchorMax = new Vector2(1f, 1f);
@@ -182,10 +182,10 @@ namespace Glubina.EditorTools
             ebody.rectTransform.pivot = new Vector2(0.5f, 1f);
             ebody.rectTransform.anchoredPosition = new Vector2(0f, -104f);
             ebody.lineSpacing = 1.15f;
-            NewFlatButton(box, "RestartButton", "РќР°С‡Р°С‚СЊ Р·Р°РЅРѕРІРѕ", new Vector2(310f, -288f), new Vector2(200f, 30f), font);
+            NewFlatButton(box, "RestartButton", "Начать заново", new Vector2(310f, -288f), new Vector2(200f, 30f), font);
             ending.gameObject.SetActive(false);
 
-            // ---- РџРѕРґРїРёСЃСЊ РґРµРјРѕ Рё РІСЃРїС‹С€РєР° ----
+            // ---- Подпись демо и вспышка ----
             var demo = NewText(root.transform, "DemoCaption", "", 26, TextAnchor.LowerCenter,
                 new Vector2(0f, 96f), new Vector2(1200f, 40f), new Color(1f, 0.94f, 0.7f), font);
             demo.rectTransform.anchorMin = new Vector2(0f, 0f);
@@ -203,7 +203,7 @@ namespace Glubina.EditorTools
             flash.raycastTarget = false;
             flash.gameObject.SetActive(false);
 
-            // EventSystem: РєР»РёРєРё РјС‹С€СЊСЋ РґРѕР»Р¶РЅС‹ РґРѕС…РѕРґРёС‚СЊ РґРѕ РєРЅРѕРїРѕРє.
+            // EventSystem: клики мышью должны доходить до кнопок.
             if (Object.FindAnyObjectByType<EventSystem>() == null)
             {
                 var es = new GameObject("EventSystem", typeof(EventSystem),
@@ -213,10 +213,10 @@ namespace Glubina.EditorTools
 
             EditorSceneManager.MarkSceneDirty(scene);
             EditorSceneManager.SaveScene(scene);
-            Debug.Log("[HUD] РРµСЂР°СЂС…РёСЏ " + RootName + " СЃРѕР±СЂР°РЅР° РІ СЃС†РµРЅРµ asd Рё СЃРѕС…СЂР°РЅРµРЅР°.");
+            Debug.Log("[HUD] Иерархия " + RootName + " собрана в сцене asd и сохранена.");
         }
 
-        // ---------- РїРѕРјРѕС‰РЅРёРєРё ----------
+        // ---------- помощники ----------
 
         private static RectTransform NewRect(Transform parent, string name, Vector2 aMin, Vector2 aMax,
             Vector2 pos, Vector2 size, Vector2 pivot)
