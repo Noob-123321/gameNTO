@@ -26,7 +26,7 @@ public class MenuUI : MonoBehaviour
         }
 
         var play = FindButton(root.transform, "PlayButton");
-        if (play != null) play.onClick.AddListener(() => SceneManager.LoadScene("asd"));
+        if (play != null) play.onClick.AddListener(() => SceneManager.LoadScene("Glubina_Station"));
 
         var quit = FindButton(root.transform, "QuitButton");
         if (quit != null) quit.onClick.AddListener(Quit);

@@ -8,7 +8,7 @@ public static class OxyCheck
 {
     public static void Run()
     {
-        EditorSceneManager.OpenScene("Assets/Scenes/asd.unity");
+        EditorSceneManager.OpenScene("Assets/Scenes/Glubina_Station.unity");
 
         var oxy = GameObject.Find("oxy");
         Debug.Log("CHECK oxy=" + (oxy != null ? "OK children=" + oxy.transform.childCount : "MISSING"));

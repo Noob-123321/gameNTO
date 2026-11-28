@@ -8,7 +8,7 @@ namespace Glubina
 {
     /// <summary>
     /// HUD и маршрутизация мыши.
-    /// Вся иерархия интерфейса лежит в сцене (asd) объектом HUD_Canvas и его детьми.
+    /// Вся иерархия интерфейса лежит в сцене (Glubina_Station) объектом HUD_Canvas и его детьми.
     /// Скрипт ничего не создаёт: он находит готовые объекты и управляет ими
     /// (показ, текст, прозрачность). Если объект не найден — пишет ошибку в консоль.
     /// </summary>
@@ -65,7 +65,7 @@ namespace Glubina
             var t = canvas.transform.Find(path);
             if (t == null)
             {
-                Debug.LogError("[HUD] В сцене нет объекта " + RootName + "/" + path + ". Добавьте его в сцену asd.");
+                Debug.LogError("[HUD] В сцене нет объекта " + RootName + "/" + path + ". Добавьте его в сцену Glubina_Station.");
                 return null;
             }
             var c = t.GetComponent<T>();
@@ -79,7 +79,7 @@ namespace Glubina
             if (canvas == null) return null;
             var t = canvas.transform.Find(path);
             if (t == null)
-                Debug.LogError("[HUD] В сцене нет объекта " + RootName + "/" + path + ". Добавьте его в сцену asd.");
+                Debug.LogError("[HUD] В сцене нет объекта " + RootName + "/" + path + ". Добавьте его в сцену Glubina_Station.");
             return t;
         }
 

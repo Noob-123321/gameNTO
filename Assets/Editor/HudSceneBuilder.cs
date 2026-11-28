@@ -8,12 +8,12 @@ using UnityEngine.UI;
 namespace Glubina.EditorTools
 {
     /// <summary>
-    /// Разовая авторская сборка HUD в сцене asd. Скрипт редакторный: в билд не попадает,
+    /// Разовая авторская сборка HUD в сцене Glubina_Station. Скрипт редакторный: в билд не попадает,
     /// в рантайме ничего не создаёт. Запуск: Tools/Glubina/Rebuild HUD In Scene.
     /// </summary>
     public static class HudSceneBuilder
     {
-        private const string ScenePath = "Assets/Scenes/asd.unity";
+        private const string ScenePath = "Assets/Scenes/Glubina_Station.unity";
         private const string RootName = "HUD_Canvas";
 
         private static readonly Color Accent = new Color(0.66f, 0.85f, 0.45f);
@@ -213,7 +213,7 @@ namespace Glubina.EditorTools
 
             EditorSceneManager.MarkSceneDirty(scene);
             EditorSceneManager.SaveScene(scene);
-            Debug.Log("[HUD] Иерархия " + RootName + " собрана в сцене asd и сохранена.");
+            Debug.Log("[HUD] Иерархия " + RootName + " собрана в сцене Glubina_Station и сохранена.");
         }
 
         // ---------- помощники ----------

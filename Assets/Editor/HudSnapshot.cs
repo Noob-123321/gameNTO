@@ -58,7 +58,7 @@ namespace Glubina.EditorTools
         [MenuItem("Tools/Glubina/Open Scene")]
         public static void OpenScene()
         {
-            EditorSceneManager.OpenScene("Assets/Scenes/asd.unity");
+            EditorSceneManager.OpenScene("Assets/Scenes/Glubina_Station.unity");
         }
     }
 }
