@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
+using System.Text;
 using UnityEngine;
 
 namespace Glubina
@@ -40,7 +41,7 @@ namespace Glubina
 
             try
             {
-                string json = File.ReadAllText(path);
+                string json = File.ReadAllText(path, Encoding.UTF8);
                 cfg = JsonUtility.FromJson<GameConfig>(json);
             }
             catch (Exception e)
@@ -69,7 +70,7 @@ namespace Glubina
             if (!File.Exists(path)) return;
             try
             {
-                var extra = JsonUtility.FromJson<GameConfig>(File.ReadAllText(path));
+                var extra = JsonUtility.FromJson<GameConfig>(File.ReadAllText(path, Encoding.UTF8));
                 if (extra == null) return;
                 if (extra.devices != null)
                 {

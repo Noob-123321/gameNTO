@@ -1,36 +1,36 @@
 {
-  "version": "1.3",
+  "version": "1.4",
   "ship": {
     "oxygen": {
       "start": 100.0,
       "max": 100.0,
-      "drainPerSecond": 0.3,
-      "breachDrain": 0.85,
+      "drainPerSecond": 0.13,
+      "breachDrain": 1.6,
       "lowWarning": 30.0,
       "critical": 15.0
     },
     "pressure": {
-      "start": 70.0,
+      "start": 85.0,
       "max": 100.0,
-      "decayPerSecond": 0.07,
-      "breachDecay": 1.3
+      "decayPerSecond": 0.04,
+      "breachDecay": 1.8
     },
     "reactor": {
       "minPressure": 50.0,
       "shutdownPressure": 30.0,
-      "oxygenCostPerSecond": 0.3
+      "oxygenCostPerSecond": 0.12
     },
     "valve": {
-      "oxygenPerSecond": 2.2,
-      "pressurePerSecond": -2.6
+      "oxygenPerSecond": 1.0,
+      "pressurePerSecond": -0.15
     },
     "compressor": {
-      "pressurePerSecond": 3.2,
-      "oxygenPerSecond": -0.9
+      "pressurePerSecond": 1.6,
+      "oxygenPerSecond": -0.45
     }
   },
   "session": {
-    "breachAtSeconds": 120.0,
+    "breachAtSeconds": 600.0,
     "tutorial": true
   },
   "safe": {
@@ -126,9 +126,9 @@
         "message": "Баллон с кислородом"
       },
       "spawn": {
-        "x": 8.55,
-        "y": 0.5,
-        "z": 4.1,
+        "x": 3.4,
+        "y": 0.43,
+        "z": 2.0,
         "sx": 0.72,
         "sy": 0.86,
         "color": "#8C6B3F"
