@@ -303,9 +303,10 @@ namespace Glubina
             }
             else
             {
-                Hud.CloseKeypad();
+                // Панель не закрываем: игрок должен увидеть тряску и стереть ввод.
                 Hud.LogWarning("Код " + code + " не подошёл. Сверьтесь с документами.");
                 Hud.ShakeKeypad();
+                Hud.ResetKeypadInput();
             }
         }
 

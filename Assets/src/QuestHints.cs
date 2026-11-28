@@ -52,12 +52,29 @@ public class QuestHints : MonoBehaviour
         }
     }
 
+    private void OnDisable()
+    {
+        // Компонент отключают из GameSession.Start: старый подсказчик уступает новой логике.
+        // Раньше Update переставал тикать, а текст в центре экрана оставался навсегда —
+        // именно он не пропадал при клике.
+        tempTimer = 0f;
+        if (label != null) label.text = string.Empty;
+        if (instance == this) instance = null;
+    }
+
     private void Update()
     {
         if (tempTimer > 0f)
         {
             tempTimer -= Time.deltaTime;
             if (tempTimer <= 0f) label.text = string.Empty;
+        }
+
+        // Любой клик убирает висящую подсказку, чтобы она не оставалась поверх игры.
+        if (!string.IsNullOrEmpty(label.text) && Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame)
+        {
+            label.text = string.Empty;
+            tempTimer = 0f;
         }
 
         if (!doorCollider || Mouse.current == null || !Mouse.current.leftButton.wasPressedThisFrame) return;

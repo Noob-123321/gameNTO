@@ -161,20 +161,8 @@ namespace Glubina
 
         private void SetHighlight(bool on)
         {
-            if (highlightedDevice != null)
-            {
-                highlightedDevice.SetHighlight(on);
-                return;
-            }
-            if (highlightedRenderers == null) return;
-            foreach (var renderer in highlightedRenderers)
-            {
-                if (renderer == null) continue;
-                var block = new MaterialPropertyBlock();
-                renderer.GetPropertyBlock(block);
-                block.SetColor("_EmissionColor", on ? new Color(0.25f, 0.65f, 0.3f) : Color.black);
-                renderer.SetPropertyBlock(block);
-            }
+            // Раньше прибор подсвечивался эмиссией — в тёмном отсеке это читалось как
+            // «из ниоткуда появился свет». Подсказка теперь только текстом в панели.
         }
 
         private void ClearHighlight()

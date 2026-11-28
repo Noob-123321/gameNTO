@@ -32,16 +32,10 @@ namespace Glubina
 
         public void SetHighlight(bool on)
         {
-            if (highlighted == on) return;
+            // Подсветку эмиссией убрали: в тёмном отсеке корпус прибора начинал
+            // светиться изнутри и читался как ещё один источник света.
+            // Подтверждение действия приходит строкой в логе, без свечения.
             highlighted = on;
-            foreach (var r in renderers)
-            {
-                if (r == null) continue;
-                var mpb = new MaterialPropertyBlock();
-                r.GetPropertyBlock(mpb);
-                mpb.SetColor("_EmissionColor", on ? new Color(0.35f, 0.6f, 0.25f) : Color.black);
-                r.SetPropertyBlock(mpb);
-            }
         }
 
         public void OpenVisual()
